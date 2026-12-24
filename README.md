@@ -8,7 +8,7 @@
 
 An open-source, dependency-free JavaScript toolkit for traditional Vedic astrology (Jyotish) calculations, educational applications and software development.
 
-Developed by Pandit Sanjiv Sharma (AstroSanjiv), a Vedic astrologer with over 30 years of experience.
+Maintained by Pandit Sanjiv Sharma (AstroSanjiv), a Vedic astrologer with over 30 years of experience.
 
 ## Project Mission
 
@@ -18,12 +18,29 @@ To provide transparent, documented and reproducible implementations of tradition
 
 ### Sade Sati Calculator
 
-- Determines Sade Sati status.
+- Determines whether Sade Sati is active.
 - Identifies all three traditional phases.
 - Supports all twelve sidereal zodiac signs.
-- Handles case-insensitive input.
+- Handles case-insensitive input and whitespace.
 - Validates input and rejects invalid zodiac signs.
-- Requires no external dependencies.
+
+### Nakshatra Calculator
+
+- Identifies all 27 Nakshatras.
+- Calculates all 108 padas.
+- Identifies the traditional Vimshottari planetary ruler.
+- Determines the sidereal zodiac sign.
+- Handles Nakshatra and pada boundaries.
+- Validates numerical longitude inputs.
+
+### Technical Features
+
+- Unified public API.
+- Individual module exports.
+- Modern JavaScript ES modules.
+- Zero external dependencies.
+- Automated testing through GitHub Actions.
+- MIT open-source licence.
 
 ## Getting Started
 
@@ -38,15 +55,25 @@ cd vedic-astrology-toolkit
 
 ## Usage
 
+Create an `example.js` file in the repository root.
+
 ```javascript
-import { calculateSadeSati } from "./src/sade-sati.js";
+import {
+  calculateSadeSati,
+  calculateNakshatra
+} from "./src/index.js";
 
-const result = calculateSadeSati("Aries", "Pisces");
-
-console.log(result);
+console.log(calculateSadeSati("Aries", "Pisces"));
+console.log(calculateNakshatra(53));
 ```
 
-Expected output:
+Run the example:
+
+```bash
+node example.js
+```
+
+### Sade Sati Example Output
 
 ```javascript
 {
@@ -58,7 +85,33 @@ Expected output:
 }
 ```
 
-## Sade Sati Calculation Rules
+### Nakshatra Example Output
+
+```javascript
+{
+  longitude: 53,
+  nakshatra: "Rohini",
+  number: 4,
+  pada: 4,
+  lord: "Moon",
+  zodiacSign: "Taurus"
+}
+```
+
+## Public API
+
+| Export | Description |
+| --- | --- |
+| calculateSadeSati | Determines Sade Sati status and phase |
+| calculateNakshatra | Calculates Nakshatra, pada, ruler and sign |
+| ZODIAC_SIGNS | Array of twelve zodiac signs |
+| NAKSHATRAS | Array of twenty-seven Nakshatras |
+
+The package also provides individual module exports for Sade Sati and Nakshatra calculations.
+
+## Calculation Rules
+
+### Sade Sati
 
 | Saturn's position from natal Moon | Phase |
 | --- | --- |
@@ -67,7 +120,17 @@ Expected output:
 | Second sign | Phase 3 |
 | All other signs | Inactive |
 
-Both input signs must be based on the sidereal zodiac.
+Both input signs must use the sidereal zodiac.
+
+### Nakshatra
+
+The sidereal zodiac is divided into:
+
+- 12 zodiac signs of 30 degrees each.
+- 27 Nakshatras of 13 degrees 20 minutes each.
+- 108 padas of 3 degrees 20 minutes each.
+
+The calculator accepts a finite sidereal longitude from 0 degrees inclusive to 360 degrees exclusive.
 
 ## Automated Testing
 
@@ -77,35 +140,46 @@ Run the complete test suite:
 npm test
 ```
 
-The initial test suite contains 147 automated tests, including:
+### Verified Test Coverage
 
-- All 144 Moon and Saturn sign combinations.
-- All three Sade Sati phases.
-- Zodiac boundary conditions.
-- Case and whitespace normalization.
-- Invalid input validation.
+| Module | Automated tests |
+| --- | ---: |
+| Sade Sati | 147 |
+| Nakshatra | 111 |
+| Public API | 4 |
+| Total | 262 |
 
-Automated tests run through GitHub Actions whenever changes are pushed to the main branch or pull requests target the main branch.
+All 262 tests passed in the verified GitHub Actions run on 24 December 2026.
+
+The test suite covers zodiac combinations, Nakshatras, padas, planetary rulers, boundary conditions, input validation and package exports.
+
+GitHub Actions automatically executes tests when changes are pushed to the main branch or pull requests target the main branch.
 
 ## Project Roadmap
 
 - [x] Sade Sati Calculator
-- [x] Comprehensive automated tests
+- [x] Nakshatra and Pada Calculator
+- [x] Unified public API
+- [x] Automated testing
 - [x] Continuous integration
-- [ ] Nakshatra Calculator
-- [ ] Zodiac Longitude Utilities
 - [ ] Planetary Dignity Calculator
+- [ ] Zodiac Longitude Utilities
 - [ ] Vimshottari Dasha Utilities
-- [ ] Browser-based examples
+- [ ] Browser-based interactive demonstrations
 - [ ] Expanded API documentation
+- [ ] First public software release
 
 Roadmap features are planned and are not yet implemented.
 
 ## Limitations
 
-The current calculator requires precomputed sidereal zodiac signs. It does not independently calculate astronomical planetary positions, birth charts, ayanamsha or planetary transit dates.
+The toolkit requires precomputed sidereal zodiac signs or longitudes.
 
-This toolkit implements traditional astrological rules for educational and software development purposes. Astrological interpretations are not scientifically established predictions.
+It does not independently calculate astronomical planetary positions, birth charts, ayanamsha or planetary transit dates.
+
+The project implements traditional astrological calculation rules for educational and software development purposes. Astrological interpretations are not scientifically established predictions.
+
+Passing automated tests verifies the implemented calculation rules, not the predictive validity of astrology.
 
 ## Contributing
 
@@ -113,7 +187,7 @@ Contributions, bug reports, documentation improvements and constructive technica
 
 Please open a GitHub issue to discuss substantial changes before submitting a pull request.
 
-All contributions should include appropriate documentation and automated tests where applicable.
+Contributions should include appropriate documentation and automated tests where applicable.
 
 ## Maintainer
 
