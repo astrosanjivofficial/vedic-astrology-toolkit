@@ -4,8 +4,12 @@
   "version": "0.1.0",
   "description": "Open-source JavaScript toolkit for traditional Vedic astrology calculations.",
   "type": "module",
-  "main": "./src/sade-sati.js",
-  "exports": "./src/sade-sati.js",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./sade-sati": "./src/sade-sati.js",
+    "./nakshatra": "./src/nakshatra.js"
+  },
   "scripts": {
     "test": "node --test"
   },
@@ -13,6 +17,9 @@
     "vedic-astrology",
     "jyotish",
     "sade-sati",
+    "nakshatra",
+    "pada",
+    "vimshottari",
     "sidereal-zodiac",
     "astrology"
   ],
