@@ -1,0 +1,32 @@
+
+{
+  "name": "vedic-astrology-toolkit",
+  "version": "0.1.0",
+  "description": "Open-source JavaScript toolkit for traditional Vedic astrology calculations.",
+  "type": "module",
+  "main": "./src/sade-sati.js",
+  "exports": "./src/sade-sati.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "vedic-astrology",
+    "jyotish",
+    "sade-sati",
+    "sidereal-zodiac",
+    "astrology"
+  ],
+  "author": "Pandit Sanjiv Sharma (AstroSanjiv)",
+  "license": "MIT",
+  "homepage": "https://astrosanjiv.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/astrosanjivofficial/vedic-astrology-toolkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/astrosanjivofficial/vedic-astrology-toolkit/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
